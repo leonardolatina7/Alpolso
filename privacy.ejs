@@ -1,0 +1,26 @@
+<%- include('partials/header') %>
+
+<section class="wrap page-head">
+  <h1>Informativa privacy</h1>
+  <p class="muted">Versione sintetica, da completare con i dati del titolare prima della messa online.</p>
+</section>
+
+<section class="wrap info-block">
+  <p><strong>Titolare del trattamento:</strong> [NOME / RAGIONE SOCIALE], [INDIRIZZO], P.IVA [—],
+  contattabile a <%= contactEmail || '[EMAIL]' %>.</p>
+  <p><strong>Dati raccolti:</strong> nome, email, telefono e contenuto del messaggio inviati
+  tramite il modulo di richiesta noleggio; copia del documento d'identità raccolta solo alla
+  firma del contratto, per la durata del noleggio.</p>
+  <p><strong>Finalità:</strong> gestire la richiesta di noleggio, il contratto e gli obblighi
+  di legge connessi. Nessun invio pubblicitario senza consenso separato.</p>
+  <p><strong>Base giuridica:</strong> esecuzione di misure precontrattuali e contrattuali
+  richieste dall'interessato (art. 6.1.b GDPR) e obblighi legali (art. 6.1.c GDPR).</p>
+  <p><strong>Conservazione:</strong> i dati delle richieste sono conservati per il tempo
+  necessario a gestirle; i dati contrattuali per i termini di legge.</p>
+  <p><strong>Diritti:</strong> puoi chiedere accesso, rettifica, cancellazione e limitazione
+  scrivendo a <%= contactEmail || '[EMAIL]' %>. Hai diritto di reclamo al Garante Privacy.</p>
+  <p class="muted small">Nota per il gestore: fai rivedere questa pagina a un consulente
+  prima del lancio e aggiungi l'eventuale cookie banner se inserirai strumenti di analisi.</p>
+</section>
+
+<%- include('partials/footer') %>

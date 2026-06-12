@@ -1,0 +1,105 @@
+<%- include('../partials/admin-header') %>
+
+<section class="wrap page-head">
+  <h1><%= w && w.id ? 'Modifica orologio' : 'Nuovo orologio' %></h1>
+</section>
+
+<section class="wrap form-page">
+  <% if (error) { %><div class="form-errors"><p><%= error %></p></div><% } %>
+
+  <form method="post" enctype="multipart/form-data" class="book-form"
+        action="<%= w && w.id ? '/admin/orologi/' + w.id + '/modifica' : '/admin/orologi/nuovo' %>">
+
+    <div class="f-row two">
+      <label>Marca *
+        <input type="text" name="brand" required maxlength="80" value="<%= w ? w.brand : '' %>" placeholder="Omega">
+      </label>
+      <label>Modello *
+        <input type="text" name="model" required maxlength="120" value="<%= w ? w.model : '' %>" placeholder="Speedmaster Professional">
+      </label>
+    </div>
+
+    <div class="f-row two">
+      <label>Referenza
+        <input type="text" name="reference" maxlength="60" value="<%= w ? w.reference : '' %>" placeholder="145.022">
+      </label>
+      <label>Anno / epoca
+        <input type="text" name="year" maxlength="30" value="<%= w ? w.year : '' %>" placeholder="1971">
+      </label>
+    </div>
+
+    <label>Descrizione
+      <textarea name="description" rows="5" maxlength="4000"
+        placeholder="Condizioni, revisione, cosa include, perché è speciale..."><%= w ? w.description : '' %></textarea>
+    </label>
+
+    <p class="form-section">Tariffe di noleggio (euro interi)</p>
+    <div class="f-row three">
+      <label>1 giorno
+        <input type="number" name="price_day" min="0" step="1" value="<%= w ? w.price_day : '' %>" placeholder="80">
+      </label>
+      <label>Weekend (2–3 gg)
+        <input type="number" name="price_weekend" min="0" step="1" value="<%= w ? w.price_weekend : '' %>" placeholder="180">
+      </label>
+      <label>1 mese
+        <input type="number" name="price_month" min="0" step="1" value="<%= w ? w.price_month : '' %>" placeholder="450">
+      </label>
+    </div>
+
+    <div class="f-row three">
+      <label>Cauzione
+        <input type="number" name="deposit" min="0" step="1" value="<%= w ? w.deposit : '' %>" placeholder="1500">
+      </label>
+      <label>Prezzo di vendita <span class="muted">(se in vendita)</span>
+        <input type="number" name="sale_price" min="0" step="1" value="<%= w && w.sale_price ? w.sale_price : '' %>" placeholder="vuoto = solo noleggio">
+      </label>
+      <label>Valore assicurativo <span class="muted">(interno)</span>
+        <input type="number" name="value_estimate" min="0" step="1" value="<%= w && w.value_estimate ? w.value_estimate : '' %>">
+      </label>
+    </div>
+
+    <label>Stato
+      <select name="status">
+        <% ['disponibile','noleggiato','manutenzione','nascosto'].forEach(s => { %>
+          <option value="<%= s %>" <%= w && w.status === s ? 'selected' : '' %>><%= statusLabel(s) %></option>
+        <% }) %>
+      </select>
+    </label>
+
+    <label>Aggiungi foto <span class="muted">(fino a 8 per volta, max 8 MB l'una — jpg, png, webp)</span>
+      <input type="file" name="photos" accept=".jpg,.jpeg,.png,.webp" multiple>
+    </label>
+
+    <button class="btn wide" type="submit"><%= w && w.id ? 'Salva le modifiche' : 'Crea orologio' %></button>
+  </form>
+
+  <% if (w && w.id && images.length) { %>
+    <p class="form-section">Foto caricate</p>
+    <p class="muted small">La copertina è la foto mostrata in catalogo. Consiglio: quadrante con
+    lancette alle 10:08, sfondo neutro, niente filtri sui graffi.</p>
+    <div class="img-manage">
+      <% images.forEach(img => { %>
+        <div class="img-item <%= w.cover_image === img.filename ? 'is-cover' : '' %>">
+          <img src="/uploads/<%= img.filename %>" alt="">
+          <div class="img-actions">
+            <% if (w.cover_image === img.filename) { %>
+              <span class="pill p-disponibile">Copertina</span>
+            <% } else { %>
+              <form method="post" action="/admin/orologi/<%= w.id %>/copertina">
+                <input type="hidden" name="image_id" value="<%= img.id %>">
+                <button class="textlink" type="submit">Usa come copertina</button>
+              </form>
+            <% } %>
+            <form method="post" action="/admin/orologi/<%= w.id %>/foto-elimina"
+                  onsubmit="return confirm('Eliminare questa foto?')">
+              <input type="hidden" name="image_id" value="<%= img.id %>">
+              <button class="textlink danger" type="submit">Elimina</button>
+            </form>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  <% } %>
+</section>
+
+<%- include('../partials/admin-footer') %>

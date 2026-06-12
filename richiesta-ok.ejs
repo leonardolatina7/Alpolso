@@ -1,0 +1,24 @@
+<%- include('partials/header') %>
+
+<section class="wrap confirm">
+  <div class="confirm-card">
+    <div class="confirm-dot" aria-hidden="true"></div>
+    <h1>Richiesta inviata</h1>
+    <% if (b) { %>
+      <p class="lead"><strong><%= b.brand %> <%= b.model %></strong><br>
+      dal <%= fmtDate(b.start_date) %> al <%= fmtDate(b.end_date) %> (<%= b.days %> <%= b.days === 1 ? 'giorno' : 'giorni' %>)</p>
+      <table class="price-table">
+        <tbody>
+          <tr><td>Canone stimato</td><td><%= fmt(b.price_quoted) %></td></tr>
+          <% if (b.deposit_quoted > 0) { %><tr class="dep"><td>Cauzione (restituita al ritiro)</td><td><%= fmt(b.deposit_quoted) %></td></tr><% } %>
+        </tbody>
+      </table>
+    <% } %>
+    <p>Ti contattiamo <strong>entro 24 ore</strong> al telefono o via email per confermare
+    la disponibilità e fissare la consegna. Alla consegna: documento d'identità,
+    contratto firmato e cauzione.</p>
+    <a class="btn ghost" href="/catalogo">Torna al catalogo</a>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

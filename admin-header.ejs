@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> · Admin · <%= siteName %></title>
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" type="image/svg+xml" href="/icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="admin">
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="logo" href="/admin"><span class="logo-tick" aria-hidden="true"></span><%= siteName %> · Admin</a>
+    <nav class="nav">
+      <a href="/admin" class="<%= path === '/admin' ? 'on' : '' %>">Pannello</a>
+      <a href="/admin/orologi" class="<%= path.startsWith('/admin/orologi') ? 'on' : '' %>">Orologi</a>
+      <a href="/admin/prenotazioni" class="<%= path.startsWith('/admin/prenotazioni') ? 'on' : '' %>">Prenotazioni</a>
+      <a href="/" target="_blank">Vedi sito ↗</a>
+    </nav>
+  </div>
+  <div class="ticks" aria-hidden="true"></div>
+</header>
+<main>

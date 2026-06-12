@@ -1,0 +1,74 @@
+<%- include('../partials/admin-header') %>
+
+<section class="wrap page-head">
+  <h1>Prenotazioni</h1>
+</section>
+
+<div class="wrap chips">
+  <a class="chip <%= !activeFilter ? 'on' : '' %>" href="/admin/prenotazioni">Tutte</a>
+  <% ['richiesta','approvata','consegnato','completata','rifiutata','annullata'].forEach(s => { %>
+    <a class="chip <%= activeFilter === s ? 'on' : '' %>" href="/admin/prenotazioni?stato=<%= s %>"><%= statusLabel(s) %></a>
+  <% }) %>
+</div>
+
+<section class="wrap">
+  <% if (!list.length) { %>
+    <div class="empty-state">
+      <p class="muted">Nessuna prenotazione <%= activeFilter ? 'in questo stato' : 'al momento' %>.</p>
+    </div>
+  <% } %>
+
+  <% list.forEach(b => { %>
+    <div class="bk">
+      <div class="bk-head">
+        <div>
+          <p class="bk-title"><%= b.brand %> <%= b.model %> <% if (b.reference) { %><span class="muted small">· Rif. <%= b.reference %></span><% } %></p>
+          <p class="muted small">Richiesta #<%= b.id %> · ricevuta il <%= fmtDate(b.created_at) %></p>
+        </div>
+        <span class="pill p-<%= b.status %>"><%= statusLabel(b.status) %></span>
+      </div>
+
+      <div class="bk-grid">
+        <div>
+          <p class="bk-k">Periodo</p>
+          <p><strong><%= fmtDate(b.start_date) %> → <%= fmtDate(b.end_date) %></strong> (<%= b.days %> gg)</p>
+          <p class="bk-k">Occasione</p>
+          <p><%= b.occasion || '—' %></p>
+        </div>
+        <div>
+          <p class="bk-k">Cliente</p>
+          <p><strong><%= b.customer_name %></strong></p>
+          <p><a href="tel:<%= b.customer_phone.replace(/\s/g,'') %>"><%= b.customer_phone %></a> ·
+             <a href="mailto:<%= b.customer_email %>"><%= b.customer_email %></a></p>
+        </div>
+        <div>
+          <p class="bk-k">Economia</p>
+          <p>Canone <strong><%= fmt(b.price_quoted) %></strong></p>
+          <p>Cauzione <strong><%= fmt(b.deposit_quoted) %></strong></p>
+        </div>
+      </div>
+
+      <% if (b.message) { %>
+        <p class="bk-msg">"<%= b.message %>"</p>
+      <% } %>
+
+      <div class="bk-actions">
+        <% (transitions[b.status] || []).forEach(t => { %>
+          <form method="post" action="/admin/prenotazioni/<%= b.id %>/stato">
+            <input type="hidden" name="target" value="<%= t %>">
+            <button class="btn <%= ['rifiutata','annullata'].includes(t) ? 'ghost danger-btn' : '' %> small-btn" type="submit">
+              <%= { approvata: 'Approva', rifiutata: 'Rifiuta', consegnato: 'Segna consegnato', annullata: 'Annulla', completata: 'Segna restituito' }[t] %>
+            </button>
+          </form>
+        <% }) %>
+      </div>
+
+      <form method="post" action="/admin/prenotazioni/<%= b.id %>/note" class="bk-notes">
+        <input type="text" name="admin_notes" maxlength="2000" placeholder="Note interne (appuntamento, documento visto, ecc.)" value="<%= b.admin_notes %>">
+        <button class="btn ghost small-btn" type="submit">Salva note</button>
+      </form>
+    </div>
+  <% }) %>
+</section>
+
+<%- include('../partials/admin-footer') %>

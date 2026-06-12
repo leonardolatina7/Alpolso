@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title ? title + ' · ' + siteName : siteName + ' · Noleggio orologi di lusso' %></title>
+  <meta name="description" content="Noleggia un orologio di lusso per matrimoni ed eventi, o provalo prima di comprarlo. Consegna a mano, cauzione e contratto. <%= contactCity %>.">
+  <link rel="icon" type="image/svg+xml" href="/icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="logo" href="/">
+      <span class="logo-tick" aria-hidden="true"></span>
+      <%= siteName %>
+    </a>
+    <nav class="nav">
+      <a href="/catalogo" class="<%= path.startsWith('/catalogo') || path.startsWith('/orologio') ? 'on' : '' %>">Catalogo</a>
+      <a href="/come-funziona" class="<%= path === '/come-funziona' ? 'on' : '' %>">Come funziona</a>
+      <a href="#contatti">Contatti</a>
+    </nav>
+  </div>
+  <div class="ticks" aria-hidden="true"></div>
+</header>
+<main>

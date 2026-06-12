@@ -1,0 +1,73 @@
+<%- include('partials/header') %>
+
+<section class="wrap page-head">
+  <h1>Come funziona</h1>
+  <p class="muted">Semplice come noleggiare un'auto. Prezioso come un orologio vero.</p>
+</section>
+
+<section class="wrap steps">
+  <div class="step">
+    <p class="step-k">Scegli e richiedi</p>
+    <p>Trovi l'orologio nel catalogo, selezioni le date e invii la richiesta.
+    Nessun pagamento online: ti confermiamo la disponibilità entro 24 ore.</p>
+  </div>
+  <div class="step">
+    <p class="step-k">Contratto e cauzione</p>
+    <p>Alla consegna firmiamo il contratto di noleggio, fotografiamo insieme l'orologio
+    e versi la cauzione. Serve un documento d'identità valido.</p>
+  </div>
+  <div class="step">
+    <p class="step-k">Al polso, poi al ritiro</p>
+    <p>Te lo godi per tutto il periodo. Al ritiro ricontrolliamo insieme l'orologio
+    e ti restituiamo subito la cauzione.</p>
+  </div>
+</section>
+
+<section class="wrap info-block">
+  <h2>Quanto costa</h2>
+  <p>Ogni orologio ha le sue tariffe, visibili nella sua pagina. Le regole sono sempre le stesse:</p>
+  <table class="price-table rules">
+    <tbody>
+      <tr><td>1 giorno</td><td>tariffa giornaliera</td></tr>
+      <tr><td>2–3 giorni (weekend, matrimonio)</td><td>tariffa weekend fissa</td></tr>
+      <tr><td>4–27 giorni</td><td>giornaliera × giorni, mai oltre la mensile</td></tr>
+      <tr><td>28+ giorni</td><td>tariffa mensile proporzionale</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="wrap info-block" id="cauzione">
+  <h2>Cauzione e documenti</h2>
+  <p>Stai indossando un oggetto di valore, e va tutelato — per te e per noi.
+  Per ogni noleggio chiediamo:</p>
+  <p><strong>Documento d'identità valido</strong> (carta d'identità o passaporto), di cui
+  tratteniamo copia per la durata del noleggio.</p>
+  <p><strong>Cauzione</strong>: una somma a garanzia indicata nella pagina di ogni orologio,
+  restituita per intero al ritiro se l'orologio rientra nelle condizioni in cui è uscito.</p>
+  <p><strong>Contratto scritto</strong>: regola date, valore dell'orologio, responsabilità
+  e riconsegna. La mancata restituzione costituisce appropriazione indebita ai sensi
+  dell'art. 646 del Codice Penale.</p>
+</section>
+
+<section class="wrap info-block">
+  <h2>Provalo prima di comprarlo</h2>
+  <p>Alcuni orologi del catalogo sono anche in vendita. Se dopo il noleggio decidi di
+  acquistarlo, <strong>il canone che hai pagato si scala interamente dal prezzo di
+  vendita</strong>. È il modo più onesto di scegliere un orologio importante: una settimana
+  al polso dice più di qualsiasi recensione.</p>
+</section>
+
+<section class="wrap info-block">
+  <h2>Domande frequenti</h2>
+  <p><strong>E se lo graffio?</strong> I micro-segni da normale utilizzo sono previsti dal
+  contratto. Danni evidenti vengono valutati insieme al ritiro e trattenuti, in tutto o in
+  parte, dalla cauzione.</p>
+  <p><strong>Come avviene la consegna?</strong> A mano, su appuntamento<%= contactCity ? ' a ' + contactCity + ' e zone limitrofe' : '' %>.
+  Niente spedizioni alla cieca: l'orologio lo controlliamo insieme.</p>
+  <p><strong>Posso allungare il noleggio?</strong> Sì, se l'orologio non è già prenotato da
+  altri: basta avvisarci prima della scadenza.</p>
+  <p><strong>Gli orologi sono autentici?</strong> Sì. Ogni pezzo è verificato e revisionato
+  prima di entrare in catalogo, con scheda fotografica delle condizioni.</p>
+</section>
+
+<%- include('partials/footer') %>

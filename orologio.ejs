@@ -1,0 +1,135 @@
+<%- include('partials/header') %>
+
+<section class="wrap detail">
+  <div class="detail-gallery">
+    <% const gallery = images.length ? images : (w.cover_image ? [{ filename: w.cover_image, id: 0 }] : []); %>
+    <% if (gallery.length) { %>
+      <div class="gal-main">
+        <img id="gal-main-img" src="/uploads/<%= w.cover_image || gallery[0].filename %>" alt="<%= w.brand %> <%= w.model %>">
+      </div>
+      <% if (gallery.length > 1) { %>
+      <div class="gal-thumbs">
+        <% gallery.forEach(img => { %>
+          <button type="button" class="gal-thumb" data-src="/uploads/<%= img.filename %>">
+            <img src="/uploads/<%= img.filename %>" alt="" loading="lazy">
+          </button>
+        <% }) %>
+      </div>
+      <% } %>
+    <% } else { %>
+      <div class="gal-main"><div class="img-ph big" aria-hidden="true"><span></span></div></div>
+    <% } %>
+  </div>
+
+  <div class="detail-info">
+    <p class="card-brand"><%= w.brand %></p>
+    <h1 class="detail-title"><%= w.model %></h1>
+    <% if (w.reference || w.year) { %>
+      <p class="card-ref"><%= [w.reference ? 'Rif. ' + w.reference : '', w.year].filter(Boolean).join(' · ') %></p>
+    <% } %>
+
+    <% if (w.status === 'noleggiato') { %>
+      <p class="badge rented inline"><span class="dot"></span>Ora a noleggio — puoi comunque richiederlo per date future</p>
+    <% } else if (w.status === 'manutenzione') { %>
+      <p class="badge inline">In manutenzione: torna disponibile a breve</p>
+    <% } %>
+
+    <% if (w.description) { %>
+      <p class="detail-desc"><%- w.description.split('\n').map(r => r.trim()).filter(Boolean).map(r => `<span>${r.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</span>`).join('<br>') %></p>
+    <% } %>
+
+    <div class="ticks slim" aria-hidden="true"></div>
+
+    <table class="price-table">
+      <tbody>
+        <% if (w.price_day > 0) { %><tr><td>1 giorno</td><td><%= fmt(w.price_day) %></td></tr><% } %>
+        <% if (w.price_weekend > 0) { %><tr><td>Weekend · 2–3 giorni</td><td><%= fmt(w.price_weekend) %></td></tr><% } %>
+        <% if (w.price_month > 0) { %><tr><td>1 mese</td><td><%= fmt(w.price_month) %></td></tr><% } %>
+        <% if (w.deposit > 0) { %><tr class="dep"><td>Cauzione (restituita al ritiro)</td><td><%= fmt(w.deposit) %></td></tr><% } %>
+      </tbody>
+    </table>
+
+    <% if (w.sale_price) { %>
+      <div class="trybuy">
+        <p class="trybuy-k">Provalo prima di comprarlo</p>
+        <p>Questo orologio è anche in vendita a <strong><%= fmt(w.sale_price) %></strong>.
+        Se lo acquisti entro 7 giorni dalla fine del noleggio, <strong>il canone pagato
+        si scala interamente dal prezzo</strong>.</p>
+      </div>
+    <% } %>
+
+    <div class="ticks slim" aria-hidden="true"></div>
+
+    <h2 class="form-title">Richiedi il noleggio</h2>
+    <p class="muted small">Ti rispondiamo entro 24 ore per confermare la disponibilità.
+    Nessun pagamento ora: contratto, documento e cauzione si gestiscono alla consegna.</p>
+
+    <% if (errors.length) { %>
+      <div class="form-errors">
+        <% errors.forEach(e => { %><p><%= e %></p><% }) %>
+      </div>
+    <% } %>
+
+    <form method="post" action="/orologio/<%= w.id %>/richiedi" class="book-form"
+          id="book-form"
+          data-price-day="<%= w.price_day %>"
+          data-price-weekend="<%= w.price_weekend %>"
+          data-price-month="<%= w.price_month %>"
+          data-deposit="<%= w.deposit %>">
+
+      <div class="f-row two">
+        <label>Dal
+          <input type="date" name="start_date" required min="<%= minDate %>" value="<%= form.start_date || '' %>">
+        </label>
+        <label>Al
+          <input type="date" name="end_date" required min="<%= minDate %>" value="<%= form.end_date || '' %>">
+        </label>
+      </div>
+
+      <p class="estimate" id="estimate" hidden>
+        Stima: <strong id="estimate-price"></strong> <span id="estimate-days"></span>
+        <% if (w.deposit > 0) { %><span class="muted">+ cauzione <%= fmt(w.deposit) %></span><% } %>
+      </p>
+
+      <label>Occasione
+        <select name="occasion">
+          <% occasions.forEach(o => { %>
+            <option value="<%= o %>" <%= form.occasion === o ? 'selected' : '' %>><%= o %></option>
+          <% }) %>
+        </select>
+      </label>
+
+      <div class="f-row two">
+        <label>Nome e cognome
+          <input type="text" name="name" required maxlength="120" value="<%= form.name || '' %>" autocomplete="name">
+        </label>
+        <label>Telefono
+          <input type="tel" name="phone" required maxlength="40" value="<%= form.phone || '' %>" autocomplete="tel">
+        </label>
+      </div>
+
+      <label>Email
+        <input type="email" name="email" required maxlength="160" value="<%= form.email || '' %>" autocomplete="email">
+      </label>
+
+      <label>Messaggio <span class="muted">(facoltativo)</span>
+        <textarea name="message" rows="3" maxlength="1500"><%= form.message || '' %></textarea>
+      </label>
+
+      <!-- honeypot anti-spam: lasciare vuoto -->
+      <label class="hp" aria-hidden="true">Sito web
+        <input type="text" name="website" tabindex="-1" autocomplete="off">
+      </label>
+
+      <label class="check">
+        <input type="checkbox" name="privacy" required <%= form.privacy ? 'checked' : '' %>>
+        <span>Acconsento al trattamento dei dati per gestire questa richiesta
+        (<a href="/privacy" target="_blank">informativa privacy</a>).</span>
+      </label>
+
+      <button class="btn wide" type="submit">Invia la richiesta</button>
+    </form>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

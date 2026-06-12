@@ -1,0 +1,74 @@
+<%- include('../partials/admin-header') %>
+
+<section class="wrap page-head">
+  <h1>Pannello</h1>
+</section>
+
+<section class="wrap stat-grid">
+  <a class="stat <%= stats.richieste > 0 ? 'hot' : '' %>" href="/admin/prenotazioni?stato=richiesta">
+    <p class="stat-n"><%= stats.richieste %></p>
+    <p class="stat-k">Richieste da gestire</p>
+  </a>
+  <a class="stat" href="/admin/prenotazioni?stato=approvata">
+    <p class="stat-n"><%= stats.approvate %></p>
+    <p class="stat-k">Consegne da fare</p>
+  </a>
+  <a class="stat" href="/admin/prenotazioni?stato=consegnato">
+    <p class="stat-n"><%= stats.attivi %></p>
+    <p class="stat-k">Noleggi in corso</p>
+  </a>
+  <a class="stat" href="/admin/orologi">
+    <p class="stat-n"><%= stats.orologi %></p>
+    <p class="stat-k">Orologi in archivio</p>
+  </a>
+</section>
+
+<% if (upcoming.length) { %>
+<section class="wrap">
+  <h2 class="sec-title">Prossime consegne</h2>
+  <div class="tbl-wrap">
+    <table class="tbl">
+      <thead><tr><th>Data</th><th>Orologio</th><th>Cliente</th><th>Telefono</th></tr></thead>
+      <tbody>
+        <% upcoming.forEach(b => { %>
+        <tr>
+          <td><strong><%= fmtDate(b.start_date) %></strong></td>
+          <td><%= b.brand %> <%= b.model %></td>
+          <td><%= b.customer_name %></td>
+          <td><a href="tel:<%= b.customer_phone.replace(/\s/g,'') %>"><%= b.customer_phone %></a></td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</section>
+<% } %>
+
+<section class="wrap">
+  <h2 class="sec-title">Ultime richieste</h2>
+  <% if (!latest.length) { %>
+    <div class="empty-state">
+      <p class="muted">Ancora nessuna richiesta. Quando un cliente compila il modulo
+      sul sito, la trovi qui<% %> — e ti arriva una notifica Telegram se l'hai configurata.</p>
+    </div>
+  <% } else { %>
+  <div class="tbl-wrap">
+    <table class="tbl">
+      <thead><tr><th>Ricevuta</th><th>Orologio</th><th>Cliente</th><th>Periodo</th><th>Stato</th></tr></thead>
+      <tbody>
+        <% latest.forEach(b => { %>
+        <tr>
+          <td class="muted"><%= fmtDate(b.created_at) %></td>
+          <td><%= b.brand %> <%= b.model %></td>
+          <td><%= b.customer_name %></td>
+          <td><%= fmtDate(b.start_date) %> → <%= fmtDate(b.end_date) %></td>
+          <td><span class="pill p-<%= b.status %>"><%= statusLabel(b.status) %></span></td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+  <% } %>
+</section>
+
+<%- include('../partials/admin-footer') %>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accesso · <%= siteName %></title>
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" type="image/svg+xml" href="/icon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="admin">
+<main class="login-wrap">
+  <form method="post" action="/admin/login" class="login-card">
+    <p class="card-brand"><%= siteName %></p>
+    <h1 class="form-title">Pannello di gestione</h1>
+    <% if (error) { %><div class="form-errors"><p><%= error %></p></div><% } %>
+    <label>Password
+      <input type="password" name="password" required autofocus autocomplete="current-password">
+    </label>
+    <button class="btn wide" type="submit">Entra</button>
+  </form>
+</main>
+</body>
+</html>

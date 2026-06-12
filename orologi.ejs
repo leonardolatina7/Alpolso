@@ -1,0 +1,52 @@
+<%- include('../partials/admin-header') %>
+
+<section class="wrap page-head row-between">
+  <h1>Orologi</h1>
+  <a class="btn" href="/admin/orologi/nuovo">+ Nuovo orologio</a>
+</section>
+
+<section class="wrap">
+  <% if (!list.length) { %>
+    <div class="empty-state">
+      <h2>L'archivio è vuoto</h2>
+      <p class="muted">Aggiungi il primo orologio: foto, prezzi, cauzione — e va subito in vetrina.</p>
+      <a class="btn" href="/admin/orologi/nuovo">Aggiungi il primo orologio</a>
+    </div>
+  <% } else { %>
+  <div class="tbl-wrap">
+    <table class="tbl">
+      <thead>
+        <tr><th></th><th>Orologio</th><th>Giorno</th><th>Weekend</th><th>Mese</th><th>Cauzione</th><th>Stato</th><th></th></tr>
+      </thead>
+      <tbody>
+        <% list.forEach(w => { %>
+        <tr>
+          <td class="thumb-cell">
+            <% if (w.cover_image) { %><img class="thumb" src="/uploads/<%= w.cover_image %>" alt=""><% } else { %><span class="thumb ph"></span><% } %>
+          </td>
+          <td>
+            <strong><%= w.brand %> <%= w.model %></strong>
+            <% if (w.reference) { %><br><span class="muted small">Rif. <%= w.reference %></span><% } %>
+          </td>
+          <td><%= w.price_day ? fmt(w.price_day) : '—' %></td>
+          <td><%= w.price_weekend ? fmt(w.price_weekend) : '—' %></td>
+          <td><%= w.price_month ? fmt(w.price_month) : '—' %></td>
+          <td><%= w.deposit ? fmt(w.deposit) : '—' %></td>
+          <td><span class="pill p-<%= w.status %>"><%= statusLabel(w.status) %></span></td>
+          <td class="actions">
+            <a class="textlink" href="/orologio/<%= w.id %>" target="_blank">Vedi</a>
+            <a class="textlink" href="/admin/orologi/<%= w.id %>/modifica">Modifica</a>
+            <form method="post" action="/admin/orologi/<%= w.id %>/elimina"
+                  onsubmit="return confirm('Eliminare definitivamente <%= w.brand %> <%= w.model %>? Le foto verranno cancellate.')">
+              <button class="textlink danger" type="submit">Elimina</button>
+            </form>
+          </td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+  <% } %>
+</section>
+
+<%- include('../partials/admin-footer') %>

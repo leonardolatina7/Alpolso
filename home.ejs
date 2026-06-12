@@ -1,0 +1,65 @@
+<%- include('partials/header') %>
+
+<section class="hero">
+  <div class="hero-dial" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <p class="eyebrow">Noleggio orologi di lusso<%= contactCity ? ' · ' + contactCity : '' %></p>
+    <h1>L'orologio giusto,<br>il giorno giusto.</h1>
+    <p class="lead">Un matrimonio, un evento, o la voglia di provare un orologio importante
+    prima di comprarlo. Lo scegli, lo indossi, lo restituisci. Tutto con contratto,
+    cauzione e consegna a mano.</p>
+    <div class="hero-cta">
+      <a class="btn" href="/catalogo">Vedi il catalogo</a>
+      <a class="btn ghost" href="/come-funziona">Come funziona</a>
+    </div>
+  </div>
+</section>
+
+<section class="wrap props">
+  <div class="prop">
+    <p class="prop-k">Matrimoni ed eventi</p>
+    <p class="prop-v">Il giorno più fotografato della tua vita merita il polso giusto.
+    Tariffa weekend dedicata, consegna prima della cerimonia.</p>
+  </div>
+  <div class="prop">
+    <p class="prop-k">Provalo prima di comprarlo</p>
+    <p class="prop-v">Un mese al polso vale più di mille recensioni. Se poi lo acquisti,
+    il noleggio pagato si scala dal prezzo.</p>
+  </div>
+  <div class="prop">
+    <p class="prop-k">Tutto in regola</p>
+    <p class="prop-v">Contratto scritto, documento d'identità, cauzione e check
+    fotografico alla consegna e al ritiro. Come un autonoleggio, ma al polso.</p>
+  </div>
+</section>
+
+<% if (featured.length > 0) { %>
+<section class="wrap">
+  <div class="sec-head">
+    <h2>In vetrina</h2>
+    <a class="textlink" href="/catalogo">Tutto il catalogo →</a>
+  </div>
+  <div class="grid">
+    <% featured.forEach(w => { %>
+      <%- include('partials/watch-card', { w }) %>
+    <% }) %>
+  </div>
+</section>
+<% } else { %>
+<section class="wrap empty-state">
+  <h2>Catalogo in arrivo</h2>
+  <p class="muted">I primi orologi stanno per essere pubblicati. Torna a trovarci tra poco
+  <% if (contactPhone) { %>oppure scrivici per sapere cosa abbiamo in cassaforte<% } %>.</p>
+</section>
+<% } %>
+
+<section class="band">
+  <div class="wrap band-inner">
+    <h2>Hai un orologio fermo in cassaforte?</h2>
+    <p>Presto potrai metterlo a noleggio sulla piattaforma e farlo rendere,
+    con contratto e cauzione gestiti da noi. Scrivici per entrare tra i primi.</p>
+    <% if (contactEmail) { %><a class="btn ghost" href="mailto:<%= contactEmail %>?subject=Voglio mettere a noleggio un orologio">Scrivici</a><% } %>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

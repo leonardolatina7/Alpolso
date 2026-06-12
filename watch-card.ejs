@@ -1,0 +1,25 @@
+<a class="card" href="/orologio/<%= w.id %>">
+  <div class="card-img">
+    <% if (w.cover_image) { %>
+      <img src="/uploads/<%= w.cover_image %>" alt="<%= w.brand %> <%= w.model %>" loading="lazy">
+    <% } else { %>
+      <div class="img-ph" aria-hidden="true"><span></span></div>
+    <% } %>
+    <% if (w.status === 'noleggiato') { %>
+      <span class="badge rented"><span class="dot"></span>Ora al polso di qualcuno</span>
+    <% } %>
+  </div>
+  <div class="card-body">
+    <p class="card-brand"><%= w.brand %></p>
+    <p class="card-model"><%= w.model %></p>
+    <% if (w.reference || w.year) { %>
+      <p class="card-ref"><%= [w.reference ? 'Rif. ' + w.reference : '', w.year].filter(Boolean).join(' · ') %></p>
+    <% } %>
+    <p class="card-price">
+      <% if (w.price_weekend > 0) { %>weekend <strong><%= fmt(w.price_weekend) %></strong>
+      <% } else if (w.price_day > 0) { %>da <strong><%= fmt(w.price_day) %></strong> / giorno
+      <% } else if (w.price_month > 0) { %><strong><%= fmt(w.price_month) %></strong> / mese
+      <% } else { %>prezzo su richiesta<% } %>
+    </p>
+  </div>
+</a>

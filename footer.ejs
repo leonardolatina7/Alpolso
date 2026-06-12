@@ -1,0 +1,31 @@
+</main>
+<footer class="site-foot" id="contatti">
+  <div class="ticks" aria-hidden="true"></div>
+  <div class="wrap foot-grid">
+    <div>
+      <p class="foot-logo"><%= siteName %></p>
+      <p class="muted">Noleggio orologi di lusso per matrimoni, eventi e prove prima dell'acquisto.<br>
+      Consegna a mano<%= contactCity ? ' a ' + contactCity + ' e dintorni' : '' %>.</p>
+    </div>
+    <div>
+      <p class="foot-title">Contatti</p>
+      <% if (contactPhone) { %><p><a href="tel:<%= contactPhone.replace(/\s/g,'') %>"><%= contactPhone %></a></p><% } %>
+      <% if (contactEmail) { %><p><a href="mailto:<%= contactEmail %>"><%= contactEmail %></a></p><% } %>
+      <% if (contactCity) { %><p class="muted"><%= contactCity %>, Italia</p><% } %>
+    </div>
+    <div>
+      <p class="foot-title">Informazioni</p>
+      <p><a href="/come-funziona">Come funziona</a></p>
+      <p><a href="/come-funziona#cauzione">Cauzione e documenti</a></p>
+      <p><a href="/privacy">Privacy</a></p>
+    </div>
+  </div>
+  <div class="wrap foot-legal">
+    <p class="muted small">Ogni noleggio è regolato da contratto scritto con documento d'identità e cauzione.
+    I marchi citati appartengono ai rispettivi proprietari: questo sito non è affiliato ad alcuna casa orologiera.</p>
+    <p class="muted small">© <%= new Date().getFullYear() %> <%= siteName %> — P.IVA da inserire</p>
+  </div>
+</footer>
+<script src="/js/app.js" defer></script>
+</body>
+</html>
